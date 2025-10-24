@@ -1,0 +1,529 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Header Styles */
+header {
+    background-color: #2a2a2a;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.shield-icon {
+    width: 28px;
+    height: 28px;
+    color: #4A90E2;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    background-color: #3a3a3a;
+}
+
+.nav-link.active {
+    color: #4A90E2;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #4A90E2;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.login-btn {
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: #3a7bc8;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+}
+
+.avatar-circle {
+    width: 100%;
+    height: 100%;
+    background-color: #3a3a3a;
+    border-radius: 50%;
+    border: 2px solid #4A90E2;
+}
+
+/* Main Content */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 80px);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* Upload Section */
+.upload-section {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.upload-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-area {
+    background-color: #2a2a2a;
+    border: 2px dashed #4a4a4a;
+    border-radius: 0.5rem;
+    padding: 3rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 400px;
+}
+
+.upload-area.drag-over {
+    border-color: #4A90E2;
+    background-color: rgba(74, 144, 226, 0.1);
+}
+
+.upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.drop-zone {
+    width: 100%;
+    padding: 2rem;
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    color: #4a4a4a;
+    margin-bottom: 1rem;
+}
+
+.drop-text {
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.check-text {
+    font-style: italic;
+    color: #4A90E2;
+    font-size: 1.1rem;
+}
+
+.upload-btn {
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.upload-btn:hover {
+    background-color: #3a7bc8;
+}
+
+.btn-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.or-text {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* Examples Section */
+.examples-section {
+    background-color: #2a2a2a;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+}
+
+.examples-title {
+    margin-bottom: 1rem;
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.example-image {
+    aspect-ratio: 1;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.example-image:hover {
+    transform: scale(1.05);
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 0.25rem;
+}
+
+/* Results Page */
+.results-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.comparison-section {
+    text-align: center;
+}
+
+.image-display {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.image-frame {
+    text-align: center;
+}
+
+.image-frame .image-placeholder {
+    width: 300px;
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 0.5rem;
+    border: 2px solid #3a3a3a;
+}
+
+.image-label {
+    margin-top: 1rem;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.arrow {
+    font-size: 2rem;
+    color: #4A90E2;
+    font-weight: bold;
+}
+
+/* Analysis Controls */
+.analysis-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.control-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #3a3a3a;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    background-color: #3a3a3a;
+    border-color: #4A90E2;
+}
+
+.control-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.download-btn {
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.download-btn:hover {
+    background-color: #3a7bc8;
+}
+
+/* History Page */
+.history-container {
+    background-color: #2a2a2a;
+    padding: 2rem;
+    border-radius: 0.5rem;
+}
+
+.history-container h2 {
+    margin-bottom: 2rem;
+    color: #ffffff;
+}
+
+.history-list {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.history-item {
+    background-color: #3a3a3a;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-info {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.history-thumbnail {
+    width: 60px;
+    height: 60px;
+    border-radius: 0.25rem;
+    background-size: cover;
+    background-position: center;
+}
+
+.history-details h4 {
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+.history-details p {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.no-history {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    margin-top: 3rem;
+}
+
+/* API Page */
+.api-container {
+    background-color: #2a2a2a;
+    padding: 2rem;
+    border-radius: 0.5rem;
+}
+
+.api-container h2 {
+    margin-bottom: 2rem;
+    color: #ffffff;
+}
+
+.api-content {
+    color: #ffffff;
+}
+
+.api-content p {
+    margin-bottom: 2rem;
+    color: #cccccc;
+}
+
+.api-section {
+    margin-bottom: 2rem;
+}
+
+.api-section h3 {
+    margin-bottom: 1rem;
+    color: #4A90E2;
+}
+
+code {
+    background-color: #1a1a1a;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    font-family: 'Monaco', 'Menlo', monospace;
+    color: #ffffff;
+    display: block;
+}
+
+.endpoint {
+    font-size: 1.1rem;
+    color: #4A90E2;
+}
+
+pre {
+    background-color: #1a1a1a;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    overflow-x: auto;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #4a4a4a;
+    border-radius: 50%;
+    border-top-color: #4A90E2;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .upload-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .examples-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+    }
+    
+    .image-display {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .arrow {
+        transform: rotate(90deg);
+    }
+    
+    .analysis-controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav-menu {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        padding: 0 1rem;
+    }
+    
+    .main-content {
+        padding: 1rem;
+    }
+    
+    .upload-area {
+        padding: 2rem 1rem;
+    }
+    
+    .image-frame .image-placeholder {
+        width: 250px;
+        height: 250px;
+    }
+}

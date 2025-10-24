@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustEye - Deepfake Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <svg class="shield-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM12 7C13.4 7 14.8 7.6 15.8 8.6C16.8 9.6 17.4 11 17.4 12.4H15.4C15.4 11.5 15 10.7 14.3 10C13.6 9.3 12.8 8.9 11.9 8.9C11 8.9 10.2 9.3 9.5 10C8.8 10.7 8.4 11.5 8.4 12.4H6.4C6.4 11 7 9.6 8 8.6C9 7.6 10.4 7 12 7ZM12 16C11.4 16 10.75 15.58 10.24 14.96C9.73 14.34 9.5 13.6 9.5 12.85V11.35C9.5 10.6 9.73 9.86 10.24 9.24C10.75 8.62 11.4 8.2 12 8.2C12.6 8.2 13.25 8.62 13.76 9.24C14.27 9.86 14.5 10.6 14.5 11.35V12.85C14.5 13.6 14.27 14.34 13.76 14.96C13.25 15.58 12.6 16 12 16Z"/>
+                </svg>
+                <span class="logo-text">TrustEye</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="history">History</a>
+                <a href="#" class="nav-link" data-page="api">API</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="login-btn">Log in</button>
+                <div class="user-avatar">
+                    <div class="avatar-circle"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <div class="upload-section">
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="drop-zone" id="dropZone">
+                                <svg class="upload-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                                </svg>
+                                <p class="drop-text">Drop your image here</p>
+                                <p class="check-text">let's check if it's real!</p>
+                            </div>
+                            <button class="upload-btn" id="uploadBtn">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                                </svg>
+                                Upload Image
+                            </button>
+                            <p class="or-text">or drop a file</p>
+                            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="examples-section">
+                    <h3 class="examples-title">Example Images</h3>
+                    <div class="examples-grid">
+                        <div class="example-image" data-src="example1.jpg">
+                            <div class="image-placeholder" style="background: linear-gradient(45deg, #ff6b6b, #4ecdc4);"></div>
+                        </div>
+                        <div class="example-image" data-src="example2.jpg">
+                            <div class="image-placeholder" style="background: linear-gradient(45deg, #667eea, #764ba2);"></div>
+                        </div>
+                        <div class="example-image" data-src="example3.jpg">
+                            <div class="image-placeholder" style="background: linear-gradient(45deg, #f093fb, #f5576c);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Page -->
+        <div id="results-page" class="page">
+            <div class="results-container">
+                <div class="comparison-section">
+                    <div class="image-display">
+                        <div class="image-frame">
+                            <div class="image-placeholder" id="originalImage"></div>
+                            <div class="image-label">Original</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="image-frame">
+                            <div class="image-placeholder" id="analyzedImage"></div>
+                            <div class="image-label">Analysis Result</div>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-controls">
+                        <div class="control-buttons">
+                            <button class="control-btn" id="zoomBtn">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M15.5,14H20.5L21.5,15V20.5L20,21.5H15.5V20.5H19.5V16H15.5V14M13,9V3.5L18.5,9H13M6,2H14L22,10V18A2,2 0 0,1 20,20H6A2,2 0 0,1 4,18V4A2,2 0 0,1 6,2Z"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn" id="undoBtn">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12.5,8C9.85,8 7.55,9.43 6.5,11.5C5.47,9.43 3.15,8 0.5,8A6.5,6.5 0 0,1 13,1.04V3.54L17.96,8.58L13,13.62V16.12L18.04,11.08C16.95,9.54 14.91,8.5 12.5,8Z"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn" id="redoBtn">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M18.4,10.6C16.55,8.99 14.15,8 11.5,8C4.85,8.02 0,12.87 0,19.5A7.5,7.5 0 0,0 7.5,27C8.55,27 9.55,26.65 10.43,26.04L13.42,29.03L14.45,28L11.5,25.05V28H16.5L20.54,23.96L19.08,22.5L17.54,24.04C16.55,24.65 15.5,25 14.5,25C11.85,25 9.55,23.57 8.5,21.5A5.5,5.5 0 0,1 16.5,12A5.38,5.38 0 0,1 21.86,16.81C22.57,15.45 23,13.75 23,12A8,8 0 0,0 18.4,10.6Z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <button class="download-btn" id="downloadBtn">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/>
+                            </svg>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Page -->
+        <div id="history-page" class="page">
+            <div class="history-container">
+                <h2>Analysis History</h2>
+                <div class="history-list" id="historyList">
+                    <p class="no-history">No analysis history yet. Upload an image to get started!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Page -->
+        <div id="api-page" class="page">
+            <div class="api-container">
+                <h2>API Documentation</h2>
+                <div class="api-content">
+                    <p>Access TrustEye's deepfake detection capabilities through our REST API.</p>
+                    
+                    <div class="api-section">
+                        <h3>Endpoint</h3>
+                        <code class="endpoint">POST /api/detect</code>
+                    </div>
+                    
+                    <div class="api-section">
+                        <h3>Request Headers</h3>
+                        <pre><code>Content-Type: multipart/form-data
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                    </div>
+                    
+                    <div class="api-section">
+                        <h3>Response</h3>
+                        <pre><code>{
+  "is_real": true/false,
+  "confidence": 0.95,
+  "analysis": "Detailed analysis...",
+  "timestamp": "2025-10-24T12:46:53Z"
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
